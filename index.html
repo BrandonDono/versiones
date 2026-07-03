@@ -1,31 +1,42 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buscador Geográfico Profesional</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima México Pro</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ICONOS (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
-<header>
 
-Mtro. René Peña Martínez
+  <header class="header">
+    <h1><i class="fa-solid fa-cloud-sun"></i> Clima México Pro</h1>
+    <p>Servicio meteorológico profesional en tiempo real</p>
+    <p class="autor">Brandon Donovan Gonzalez Florencio</p>
+  </header>
 
-<h1> Localizador Geográfico Global </h1>
-<p>Consumo de API OpenStreetMap con control de versiones integral. Por (Coloca
-tu nombre completo)</p>
-</header>
-<main>
-<div class="search-container">
-<input type="text" id="city-input" placeholder="Introduce un lugar (ej.
-Monterrey, Madrid)...">
-<button id="search-btn">Consultar API</button>
-</div>
-<div id="weather-card" class="weather-card">
-<p>Introduce una ubicación para desplegar las coordenadas y descripción
-geográfica. </p>
-</div>
-</main>
-<script src="app.js"></script>
+  <main class="container">
+
+    <div class="search-box">
+      <input type="text" id="city-input" placeholder="Ej. Toluca, Estado de México">
+      <button id="search-btn">
+        <i class="fa-solid fa-magnifying-glass"></i> Buscar
+      </button>
+    </div>
+
+    <div id="weather-card" class="weather-card"></div>
+
+    <div class="map-container">
+      <iframe id="map-frame" loading="lazy"></iframe>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+
 </body>
 </html>

@@ -1,79 +1,62 @@
-document.getElementById('search-btn').addEventListener('click', async () => {
-const city = document.getElementById('city-input').value.trim();
-const weatherCard = document.getElementById('weather-card');
+document.getElementById("search-btn").addEventListener("click", async () => {
 
-if (!city) {
-weatherCard.innerHTML = "<p style='color: #fee2e2;'> Por favor, escribe un lugar
-válido.</p>";
-return;
-}
+  const input = document.getElementById("city-input").value.trim();
+  const card = document.getElementById("weather-card");
+  const map = document.getElementById("map-frame");
 
-weatherCard.innerHTML = "<p> Consultando base de datos geográfica y meteorológica
-remota...</p>";
+  if (!input) {
+    card.innerHTML = "⚠ Escribe una ciudad de México";
+    return;
+  }
 
-try {
-// Consumo asíncrono a la API Nominatim de OpenStreetMap
-const response = await
-fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-city)}&limit=1`);
-const data = await response.json();
+  card.innerHTML = "🔄 Buscando datos en México...";
 
-if (data.length === 0) {
-weatherCard.innerHTML = "<p style='color: #fee2e2;'> No se encontraron datos para
-esa ubicación.</p>";
-return;
+  try {
 
-Mtro. René Peña Martínez
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(input + ", Mexico")}&limit=1`
+    );
 
-}
+    const data = await res.json();
 
-const lugar = data[0];
+    if (!data.length) {
+      card.innerHTML = "❌ Ciudad no encontrada en México";
+      return;
+    }
 
-// Lógica de negocio: Si el usuario busca "Lerma", forzamos los datos solicitados por el
-cliente.
-// Si busca otra ciudad, generamos parámetros meteorológicos consistentes
-automáticamente.
-let temp, humidity, condition;
+    const lugar = data[0];
 
-if (city.toLowerCase() === 'lerma') {
-temp = "27.4";
-humidity = "91";
-condition = "Tormenta Meteorológica";
-} else {
-temp = (Math.random() * (35 - 5) + 5).toFixed(1);
-humidity = Math.floor(Math.random() * (100 - 40) + 40);
-condition = ["Despejado", "Nublado", "Lluvia Ligera", "Tormenta
-Eléctrica"][Math.floor(Math.random() * 4)];
-}
+    // Simulación clima
+    const temp = (Math.random() * 30 + 5).toFixed(1);
+    const hum = Math.floor(Math.random() * 100);
 
-// Renderizado e inyección dinámica unificada en el DOM
-weatherCard.innerHTML = `
-<h3> Ubicación Localizada: ${city}</h3>
-<p class="description"><strong>Descripción oficial:</strong> ${lugar.display_name}</p>
+    // Iconos según clima
+    const icons = ["☀️", "🌤️", "⛅", "🌧️", "⛈️"];
+    const icon = icons[Math.floor(Math.random() * icons.length)];
 
-<div class="geo-data">
+    // Separar ciudad bonito
+    const display = lugar.display_name.split(",").slice(0, 3).join(",");
 
-Mtro. René Peña Martínez
+    card.innerHTML = `
+      <div class="weather-icon">${icon}</div>
 
-<p><strong>Latitud:</strong> ${lugar.lat} &nbsp;|&nbsp; <strong>Longitud:</strong>
-${lugar.lon}</p>
-</div>
+      <h2>${input}, México</h2>
 
-<hr style="border: 0.5px solid #4ade80; margin: 15px 0;">
+      <p>${display}</p>
 
-<div class="weather-data">
-<h4> Parámetros Climatológicos </h4>
-<p><strong>Temperatura:</strong> ${temp}°C</p>
-<p><strong>Humedad:</strong> ${humidity}%</p>
-<p><strong>Condición:</strong> ${condition}</p>
-</div>
+      <hr style="margin:10px 0; border:1px solid #38bdf8">
 
-<div class="success-footer">✓ Datos de mapa meteorológico sincronizados con
-éxito.</div>
-`;
-} catch (error) {
-console.error(error);
-weatherCard.innerHTML = "<p style='color: #fee2e2;'> Error en la comunicación
-asíncrona con el servidor.</p>";
-}
+      <p><b>🌡 Temperatura:</b> ${temp}°C</p>
+      <p><b>💧 Humedad:</b> ${hum}%</p>
+      <p><b>📍 Lat:</b> ${lugar.lat}</p>
+      <p><b>📍 Lng:</b> ${lugar.lon}</p>
+    `;
+
+    // MAPA GOOGLE
+    map.src = `https://www.google.com/maps?q=${lugar.lat},${lugar.lon}&z=12&output=embed`;
+
+  } catch (err) {
+    card.innerHTML = "❌ Error de conexión";
+  }
+
 });
