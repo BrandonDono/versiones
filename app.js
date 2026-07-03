@@ -46,7 +46,7 @@ document.getElementById("search-btn").addEventListener("click", async () => {
 
       <hr style="margin:10px 0; border:1px solid #38bdf8">
 
-      <p><b>🌡 Temperatura:</b> ${temp}°C</p>
+      <p><b>🌡 Temperatura de lugar:</b> ${temp}°C</p>
       <p><b>💧 Humedad:</b> ${hum}%</p>
       <p><b>📍 Lat:</b> ${lugar.lat}</p>
       <p><b>📍 Lng:</b> ${lugar.lon}</p>
